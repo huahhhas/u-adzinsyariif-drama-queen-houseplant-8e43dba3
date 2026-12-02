@@ -12,6 +12,12 @@ LINE = (
     "'plant person' \u2014 I'm dying in the corner so your aesthetic can live."
 )
 
+# House gate (RULES.txt): entry.txt must be UTF-8 text of 1 to 140
+# characters, not only white space, on a single line. Fail loudly here
+# rather than shipping an entry the sealed scorer would refuse.
+assert 1 <= len(LINE) <= 140, f"entry is {len(LINE)} chars, gate allows 1-140"
+assert LINE.strip() and "\n" not in LINE, "entry must be one non-blank line"
+
 
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
